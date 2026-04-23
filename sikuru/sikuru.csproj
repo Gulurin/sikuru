@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="fonts\ttf\JetBrainsMono-Bold.ttf" />
+    <None Remove="Icons\pause-circle.svg" />
+    <None Remove="Icons\play-circle.svg" />
+    <None Remove="Icons\play.svg" />
+    <None Remove="Icons\plus-circle.svg" />
+    <None Remove="Icons\Sidebar.png" />
+    <None Remove="Icons\time.png" />
+    <None Remove="Icons\x-circle.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpVectors" Version="1.8.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="fonts\ttf\JetBrainsMono-Bold.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Icons\pause-circle.svg" />
+    <Resource Include="Icons\play-circle.svg" />
+    <Resource Include="Icons\plus-circle.svg" />
+    <Resource Include="Icons\Sidebar.png" />
+    <Resource Include="Icons\time.png" />
+    <Resource Include="Icons\x-circle.svg" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,516 @@
+﻿<Window x:Class="sikuru.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:sikuru"
+        
+        xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+        
+        mc:Ignorable="d"
+        Title="Sikuru"
+        Height="600"
+        Width="1000"
+        FontFamily="./fonts/ttf/#JetBrains Mono">
+    <Window.Resources>
+        <local:ColorConverter x:Key="ColorConverter"/>
+        
+        <Style x:Key="RoundedSkillButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="5,0,5,0"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="Foreground" Value="White"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                            CornerRadius="10"
+                            Background="{TemplateBinding Background}">
+
+                            <ContentPresenter 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <!-- hover -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+
+                            <!-- нажатие -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="ButtonWithIconTemplate">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="pack://application:,,,/Icons/time.png"
+                   Width="16"
+                   Height="16"
+                   Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding}"
+                   VerticalAlignment="Center"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DropShadowEffect x:Key="Shadow"
+            Color="Black"
+            BlurRadius="20"
+            ShadowDepth="4"
+            Direction="270"
+            Opacity="0.18"/>
+        
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                                <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconPathStyle" TargetType="Path">
+            <Setter Property="Stroke" Value="White"/>
+            <Setter Property="StrokeThickness" Value="2"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#486AC0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="90"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="10">
+                                <ContentPresenter 
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#5A7ADE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3F5FB8"/>
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <!-- Начало контента -->
+        <Grid Name="MainContent" Margin="20,50,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Кнопка боковой панели -->
+            <Button Name="TogglePanelButton" Style="{StaticResource IconButtonStyle}"
+                Grid.Row="0"
+                Width="40"
+                Height="40"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,-25,0,0">
+                <Image Source="pack://application:,,,/Icons/Sidebar.png"
+                    Width="20"
+                    Height="20"/>
+            </Button>
+
+            <!-- Текст (Название навыка) -->
+            <TextBlock Name="SkillTitleText"
+               Grid.Row="1"
+               Text="Название навыка"
+               FontSize="28"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Margin="0,10,0,100"/>
+
+            <Border Margin="40,0,40,0"
+                Grid.Row="2"
+                CornerRadius="24"
+                Background="Transparent"
+                Effect="{StaticResource Shadow}">
+                
+                <Border x:Name="ProgressRoot"
+                    Background="#E5E5E5"
+                    CornerRadius="24"
+                    Height="60"
+                    Grid.Row="2"
+                    Margin="40,0,40,0"
+                    MouseLeftButtonDown="DayProgressBar_MouseLeftButtonDown">
+
+                    <Grid Name="ProgressContainer"
+                        Background="#F9FAFB">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Заливка прогресса -->
+                        <Border Name="ProgressFill"
+                            Grid.ColumnSpan="2"
+                            Background="#4CAF50"
+                            HorizontalAlignment="Left"
+                            CornerRadius="24"
+                            Width="0"
+                            Visibility="Collapsed"/>
+
+                        <!-- Текст прогресса заливки -->
+                        <Grid Grid.ColumnSpan="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Текст Выполнено -->
+                            <StackPanel Name="DoneProgressPanel"
+                                Grid.Column="0"
+                                Visibility="Collapsed"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                                
+                                <TextBlock Name="DonePercentText"
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    TextAlignment="Center"/>
+
+                                <TextBlock Name="DoneTimeText"
+                                    FontSize="14"
+                                    Foreground="White"
+                                    TextAlignment="Center"/>
+                                
+                            </StackPanel>
+
+                            <!-- Текст Осталось -->
+                            <StackPanel Name="RemainingProgressPanel"
+                                Grid.Column="1"
+                                Visibility="Collapsed"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+
+                                <TextBlock Name="RemainingPercentText"
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    Foreground="Black"
+                                    TextAlignment="Center"/>
+
+                                <TextBlock Name="RemainingTimeText"
+                                    FontSize="14"
+                                    Foreground="Black"
+                                    TextAlignment="Center"/>
+
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Border>
+
+            <!--Сегодняший прогресс (текст под прогресс баром)-->
+            <TextBlock Grid.Row="4"
+                Text="Сегодняшний прогресс"
+                FontSize="8"
+                Margin="0,8,0,0"
+                HorizontalAlignment="Center"/>
+
+            <!--Текст мотивационный или можно сказать подбадривающий-->
+            <TextBlock Name="MotivationText"
+                Grid.Row="4"
+                Text="Начните с малого"
+                FontSize="16"
+                Margin="0,35,0,0"
+                HorizontalAlignment="Center"/>
+
+            <!-- Кнопки быстрого ввода времени -->
+                <StackPanel Grid.Row="5"
+                    Orientation="Horizontal"
+                    Margin="0,15,0,0"
+                    HorizontalAlignment="Center">
+
+                    <Button Style="{StaticResource RoundedButtonStyle}"
+                        Content="15 мин"
+                        ContentTemplate="{StaticResource ButtonWithIconTemplate}"
+                        Click="QuickAddButton_Click"
+                        Margin="0,0,10,0"/>
+
+                    <Button Style="{StaticResource RoundedButtonStyle}"
+                        Content="30 мин"
+                        ContentTemplate="{StaticResource ButtonWithIconTemplate}"
+                        Click="QuickAddButton_Click"
+                        Margin="0,0,10,0"/>
+
+                    <Button Style="{StaticResource RoundedButtonStyle}"
+                        Content="60 мин"
+                        ContentTemplate="{StaticResource ButtonWithIconTemplate}"
+                        Click="QuickAddButton_Click"
+                        Margin="0,0,10,0"/>
+
+
+                    <Button Name="CustomAddButton"
+                            Style="{StaticResource RoundedButtonStyle}"
+                            Content="Другое (мин)"
+                            Width="110"
+                            Click="CustomAddButton_Click"/>
+                    
+            </StackPanel>
+
+            <!--Секундомер-->
+            <StackPanel Grid.Row="6" Margin="0,30,0,0">
+
+                <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0">
+                    <!-- Кнопка Добавить -->
+                    <Button Name="AddTimeSideButton" Style="{StaticResource IconButtonStyle}" Width="30" Height="30" Margin="0,0,10,0" Visibility="Collapsed">
+                        <svg:SvgViewbox Source="/Icons/plus-circle.svg"/>
+                    </Button>
+
+                    <!-- Кнопка Начать/Пауза -->
+                    <Button Name="StopwatchButton" Style="{StaticResource IconButtonStyle}" Click="StopwatchButton_Click" Width="50" Height="50">
+                        <svg:SvgViewbox x:Name="StopwatchIcon"
+                        Source="/Icons/play-circle.svg"/>
+                    </Button>
+
+                    <!-- Кнопка Отмены -->
+                    <Button Name="ResetSessionSideButton" Style="{StaticResource IconButtonStyle}" Width="30" Height="30" Margin="10,0,0,0" Visibility="Collapsed">
+                        <svg:SvgViewbox Source="/Icons/x-circle.svg"/>
+                    </Button>
+                </StackPanel>
+
+                <Border Background="#486AC0"
+                    CornerRadius="10"
+                    Padding="1"
+                    Width="90"
+                    Height="20"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0">
+
+                    <Grid>
+                        <TextBlock Name="StopwatchLabel"
+                           Text="Секундомер"
+                           FontSize="12"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                        <TextBlock Name="TimerText"
+                           Text="00:00:00"
+                           FontSize="12"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Затемнение окна при открытии Боковой панели -->
+        <Border Name="OverlayBackground"
+            Background="#80000000"
+            Visibility="Collapsed"
+            Panel.ZIndex="3"
+            MouseDown="OverlayBackground_MouseDown"/>
+
+        <!-- Боковая панель -->
+        <Border Name="SidePanel"
+            Width="280"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Stretch"
+            Background="#486AC0"
+            Visibility="Collapsed"
+            Panel.ZIndex="4">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- Навыки в строку -->
+                    <StackPanel Grid.Row="0">
+                    <TextBlock Text="Навыки"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+                    <ItemsControl ItemsSource="{Binding Skills}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Name}"
+                                    Background="{Binding ColorHex, Converter={StaticResource ColorConverter}}"
+                                    Style="{StaticResource RoundedSkillButtonStyle}"
+                                    Click="SkillButton_Click"
+                                    Tag="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Content="+"
+                        Style="{StaticResource RoundedSkillButtonStyle}"
+                        Click="AddSkillButton_Click"
+                        Width="40"/>
+                    </StackPanel>
+                    <!-- Переключатель навыка -->
+                    <Border Grid.Row="1" Background="White"
+                        CornerRadius="10"
+                        Padding="10"
+                        Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Name="PrevSkillButton"
+                                Content="←"
+                                Width="35"
+                                Height="35"/>
+
+                            <TextBlock Grid.Column="1"
+                                Name="CurrentSkillText"
+                                Text="Английский"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                            <Button Grid.Column="2"
+                                Name="NextSkillButton"
+                                Content="→"
+                                Width="35"
+                                Height="35"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Статистика -->
+                    <Border Grid.Row="2" Background="White"
+                        CornerRadius="10"
+                        Padding="12"
+                        Margin="0,0,0,20">
+                        <StackPanel>
+
+                            <TextBlock Text="Статистика"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Общее время" FontWeight="Bold"/>
+
+                            <TextBlock Name="TotalTimeText"
+                                Text="18 ч / 200 ч"
+                                FontSize="18"
+                                Margin="0,4,0,12"/>
+
+                            <TextBlock Text="План на день" FontWeight="Bold"/>
+
+                            <TextBlock Name="DailyPlanText"
+                                Text="3 ч"
+                                FontSize="18"
+                                Margin="0,4,0,12"/>
+
+                            <TextBlock Text="За текущую неделю" FontWeight="Bold"/>
+
+                            <TextBlock Name="WeekTimeText"
+                                Text="18 ч 25 мин"
+                                FontSize="18"
+                                Margin="0,4,0,12"/>
+
+                            <TextBlock Text="За вчера" FontWeight="Bold"/>
+
+                            <TextBlock Name="YesterdayTimeText"
+                                Text="1 ч 1 мин"
+                                FontSize="18"
+                                Margin="0,4,0,16"/>
+
+                            <TextBlock Text="Заметка"
+                                FontWeight="Bold"
+                                Margin="0,0,0,6"/>
+
+                            <TextBox Name="NoteTextBox"
+                                Height="100"
+                                TextWrapping="Wrap"
+                                AcceptsReturn="True"/>
+
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Календарь -->
+                    <TextBlock Grid.Row="3" Text="Календарь"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Margin="0,0,0,8"/>
+
+                    <Calendar Grid.Row="3" Name="SkillCalendar"
+                        Height="240"/>
+
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
+
+    
+    
